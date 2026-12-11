@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: enaclass-vehicle-management
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+    disk:
+      name: enaclass-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: ENACLASS_DB_PATH
+        value: /var/data/enaclass.db
+      - key: ENACLASS_SETUP_TOKEN
+        sync: false
