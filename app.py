@@ -172,7 +172,7 @@ if user_count == 0:
     st.markdown("<div class='ena-hero'><div class='ena-kicker'>ENACLASS · FIRST SETUP</div><h1>관리자 계정 만들기</h1><p>최초 1회 관리자 계정을 생성합니다.</p></div>", unsafe_allow_html=True)
     with st.form("first_owner_setup"):
         owner_id = st.text_input("아이디", placeholder="영문 또는 숫자 4자 이상")
-        owner_name = st.text_input("표시 이름", value=")
+        owner_name = st.text_input("표시 이름", value="")
         owner_pw = st.text_input("비밀번호", type="password", help="10자 이상")
         owner_pw2 = st.text_input("비밀번호 확인", type="password")
         setup_token = st.text_input("초기 등록 코드", type="password", help="최초 계정 등록을 위한 코드입니다. 학원에서 안내받은 코드를 입력해 주세요.")
