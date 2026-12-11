@@ -169,30 +169,30 @@ init_database()
 with db_connect() as con: user_count = con.execute("SELECT COUNT(*) FROM users").fetchone()[0]
 
 if user_count == 0:
-    st.markdown("<div class='ena-hero'><div class='ena-kicker'>ENACLASS · FIRST SETUP</div><h1>관리자 계정 만들기</h1><p>최초 1회 원장님 계정을 생성합니다.</p></div>", unsafe_allow_html=True)
+    st.markdown("<div class='ena-hero'><div class='ena-kicker'>ENACLASS · FIRST SETUP</div><h1>관리자 계정 만들기</h1><p>최초 1회 관리자 계정을 생성합니다.</p></div>", unsafe_allow_html=True)
     with st.form("first_owner_setup"):
-        owner_id = st.text_input("원장님 아이디", placeholder="영문 또는 숫자 4자 이상")
-        owner_name = st.text_input("표시 이름", value="원장님")
+        owner_id = st.text_input("아이디", placeholder="영문 또는 숫자 4자 이상")
+        owner_name = st.text_input("표시 이름", value=")
         owner_pw = st.text_input("비밀번호", type="password", help="10자 이상")
         owner_pw2 = st.text_input("비밀번호 확인", type="password")
-        setup_token = st.text_input("초기 등록 코드", type="password", help="서버 관리자가 별도로 설정한 1회용 초기 등록 코드입니다.")
-        setup = st.form_submit_button("원장님 계정 생성", type="primary", use_container_width=True)
+        setup_token = st.text_input("초기 등록 코드", type="password", help="최초 계정 등록을 위한 코드입니다. 학원에서 안내받은 코드를 입력해 주세요.")
+        setup = st.form_submit_button("계정 생성", type="primary", use_container_width=True)
     if setup:
         if not SETUP_TOKEN:
-            st.error("서버 관리자가 초기 등록 코드를 설정하지 않았습니다. 배포 설정에서 ENACLASS_SETUP_TOKEN을 먼저 등록해 주세요.")
+            st.error("현재 계정 등록을 진행할 수 없습니다. 관리자에게 문의해 주세요.")
         elif not hmac.compare_digest(setup_token, SETUP_TOKEN):
             st.error("초기 등록 코드가 올바르지 않습니다.")
         elif len(owner_id.strip()) < 4 or len(owner_pw) < 10: st.error("아이디는 4자 이상, 비밀번호는 10자 이상 입력해 주세요.")
         elif owner_pw != owner_pw2: st.error("비밀번호 확인이 일치하지 않습니다.")
         else:
-            with db_connect() as con: con.execute("INSERT INTO users(username,display_name,role,password) VALUES(?,?,?,?)", (owner_id.strip(), owner_name.strip() or "원장님", "원장", password_hash(owner_pw)))
-            st.success("원장님 계정이 생성되었습니다. 다시 로그인해 주세요.")
+            with db_connect() as con: con.execute("INSERT INTO users(username,display_name,role,password) VALUES(?,?,?,?)", (owner_id.strip(), owner_name.strip() or "관리자", "원장", password_hash(owner_pw)))
+            st.success("계정이 생성되었습니다. 다시 로그인해 주세요.")
             st.rerun()
     st.stop()
 
 if "auth_user" not in st.session_state: st.session_state.auth_user = None
 if not st.session_state.auth_user:
-    st.markdown("<div class='ena-hero'><div class='ena-kicker'>ENA CLASS · STAFF PORTAL</div><h1>학원 차량관리 시스템</h1><p>원장님과 행정실 선생님 전용 업무 공간입니다.</p></div>", unsafe_allow_html=True)
+    st.markdown("<div class='ena-hero'><div class='ena-kicker'>ENA CLASS · STAFF PORTAL</div><h1>학원 차량관리 시스템</h1><p>학원 업무를 관리하는 전용 업무 공간입니다.</p></div>", unsafe_allow_html=True)
     with st.form("staff_login"):
         login_id = st.text_input("아이디")
         login_pw = st.text_input("비밀번호", type="password")
@@ -203,7 +203,7 @@ if not st.session_state.auth_user:
             st.session_state.auth_user = {"username":row[0],"display_name":row[1],"role":row[2]}
             st.rerun()
         else: st.error("아이디 또는 비밀번호가 올바르지 않습니다.")
-    st.info("아이디를 잊었거나 비밀번호 재설정이 필요하면 원장님에게 문의해 주세요. 원장님은 로그인 후 직원 계정을 관리할 수 있습니다.")
+    st.info("아이디를 잊었거나 비밀번호 재설정이 필요하면 관리자에게 문의해 주세요. 관리자는 로그인 후 직원 계정을 관리할 수 있습니다.")
     st.stop()
 current_user = st.session_state.auth_user
 
@@ -234,7 +234,7 @@ st.markdown("""<style>
 .ena-quick{background:#fff;border:1px solid #dce5fb;border-left:5px solid #3c5ed2;border-radius:15px;padding:17px 20px;margin:10px 0 18px}
 </style>""",unsafe_allow_html=True)
 st.markdown("<div style='display:flex;align-items:center;gap:16px;padding:8px 0 8px'><img src='https://www.enaclass.com/_next/image?q=75&amp;url=%2Fimgs%2Flogo_1.png&amp;w=1200' style='width:min(340px,65%);height:auto;object-fit:contain'/><span style='color:#596273;font-weight:650'>ACADEMY TRANSPORT MANAGEMENT</span></div>",unsafe_allow_html=True)
-st.markdown("<section class='ena-hero'><div class='ena-kicker'>ENA CLASS · SMART ACADEMY OPERATIONS</div><h1>학원 차량관리 시스템</h1><p>학생 등록부터 차량 배정, 운행표 확인과 자료 출력까지<br>원장님과 행정실 선생님을 위한 간편한 통합 관리 공간입니다.</p></section>",unsafe_allow_html=True)
+st.markdown("<section class='ena-hero'><div class='ena-kicker'>ENA CLASS · SMART ACADEMY OPERATIONS</div><h1>학원 차량관리 시스템</h1><p>학생 등록부터 차량 배정, 운행표 확인과 자료 출력까지<br>원장님과 행정실 직원을 위한 간편한 통합 관리 공간입니다.</p></section>",unsafe_allow_html=True)
 
 
 with st.sidebar:
